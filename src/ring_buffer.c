@@ -1,7 +1,7 @@
-#include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 #include <stdint.h>
+#include "ring_buffer.h"
 
 struct ring_buffer {
     size_t elem_size;   // bytes per element
@@ -65,31 +65,5 @@ int get_ring_buffer(struct ring_buffer* rb, void* out) {
     memcpy(out, (char*)rb->buffer + rb->head * rb->elem_size, rb->elem_size);
     rb->head = (rb->head + 1) % rb->capacity;
     rb->count--;
-    return 0;
-}
-
-int main(void) {
-    struct ring_buffer* rb = new_ring_buffer(sizeof(int), 3);
-    if (rb == NULL) return 1;
-
-    int out;
-
-    printf("get on empty: %d\n", get_ring_buffer(rb, &out));
-
-    for (int v = 10; v <= 13; v++) {
-        printf("insert %d: %d\n", v, insert_ring_buffer(rb, &v));
-    }
-
-    for (int i = 0; i < 2; i++) {
-        if (get_ring_buffer(rb, &out) == 0) printf("got %d\n", out);
-    }
-    for (int v = 20; v <= 21; v++) {
-        printf("insert %d: %d\n", v, insert_ring_buffer(rb, &v));
-    }
-
-    while (get_ring_buffer(rb, &out) == 0) printf("got %d\n", out);
-    printf("get on empty: %d\n", get_ring_buffer(rb, &out));
-
-    free_ring_buffer(rb);
     return 0;
 }

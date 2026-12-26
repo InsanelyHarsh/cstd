@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include "./heap.h"
+#include "heap.h"
 
 // heapify, heap sort, add, min/max
 
